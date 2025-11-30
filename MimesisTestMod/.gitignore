@@ -1,0 +1,34 @@
+# Unity specific
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+
+# Rider specific
+.idea/
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Visual Studio specific
+.vs/
+*.sln.DotSettings.user
+
+# Mac specific
+.DS_Store
+
+# Compiled files
+*.dll
+*.exe
+*.so
+*.bundle

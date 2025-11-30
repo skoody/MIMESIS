@@ -1,66 +1,79 @@
 using MelonLoader;
 using UnityEngine;
-using System.IO; // Required for Path operations
+using System.IO;
+using System.Reflection;
 
-// Correct assembly info from previous successful debugging
+// Correct assembly info
 [assembly: MelonLoader.MelonInfo(typeof(MimesisTestMod.TestMod), "Mimesis Test Mod", "1.0.0", "Skoody")]
-[assembly: MelonLoader.MelonGame(null, "MIMESIS")] // Wildcard for developer name to improve compatibility on Proton/Wine
+[assembly: MelonLoader.MelonGame(null, "MIMESIS")]
 
 namespace MimesisTestMod
 {
     public class TestMod : MelonMod
     {
-        // This OnGUI is useful for quick debugging to see if the mod is running.
+        // This OnGUI confirms the mod is loaded and ready.
         public override void OnGUI()
         {
-            GUI.Label(new Rect(10, 10, 500, 40), "Mimesis Test Mod Loaded. Attempting to spawn creature in Lobby...");
+            GUI.Label(new Rect(10, 10, 500, 40), "Mimesis Leprechaun Mod Active.");
         }
 
         // This function is called whenever a new scene is loaded in the game.
         public override void OnSceneWasLoaded(int buildIndex, string sceneName)
         {
-            // We'll target the "Lobby" scene. If this doesn't work, we might need to find the correct scene name.
-            if (sceneName == "Lobby")
+            // We only want to spawn the object in the correct scene.
+            if (sceneName == "scene_Outer_a")
             {
-                LoggerInstance.Msg("Lobby scene detected! Attempting to spawn creature.");
+                LoggerInstance.Msg("Correct game scene 'scene_Outer_a' detected! Spawning object...");
 
-                // Construct the full path to our AssetBundle file.
-                // MelonUtils.GetModsDirectory() gives us the path to the "Mods" folder.
-                string bundlePath = Path.Combine(MelonUtils.GetModsDirectory(), "leprechaunbundle");
+                string modsDirectory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+                string bundlePath = Path.Combine(modsDirectory, "leprechaunbundle");
 
                 LoggerInstance.Msg($"Searching for AssetBundle at: {bundlePath}");
 
                 if (File.Exists(bundlePath))
                 {
-                    // Load the AssetBundle from the file
                     var myLoadedAssetBundle = AssetBundle.LoadFromFile(bundlePath);
-
                     if (myLoadedAssetBundle == null)
                     {
-                        LoggerInstance.Error("ERROR: Failed to load AssetBundle! Is the file corrupt or not a valid bundle?");
+                        LoggerInstance.Error("Failed to load AssetBundle!");
                         return;
                     }
 
-                    // Load the prefab from the AssetBundle.
-                    // This name MUST match the name of the prefab asset in your Unity project.
-                    var prefab = myLoadedAssetBundle.LoadAsset<GameObject>("Leprechaun_T_Pose");
-
+                    var prefab = myLoadedAssetBundle.LoadAsset<GameObject>("Leprechaun_Pose");
                     if (prefab == null)
                     {
-                        LoggerInstance.Error("ERROR: Prefab 'Leprechaun_T_Pose' could not be loaded from the AssetBundle!");
+                        LoggerInstance.Error("Failed to load prefab 'Leprechaun_Pose' from AssetBundle!");
                         return;
                     }
 
-                    LoggerInstance.Msg("Prefab loaded successfully. Instantiating in the game world...");
+                    // --- FINAL POSITION ---
+                    // Using the coordinates found with the position logger.
+                    Vector3 spawnPosition = new Vector3(-74.27789f, 2.280007f, -8.158507f);
+                    LoggerInstance.Msg($"Spawning creature at final position: {spawnPosition}");
 
-                    // Create an instance of the object in the game world at position (0, 5, 0) with no rotation.
-                    GameObject.Instantiate(prefab, new Vector3(0, 5, 0), Quaternion.identity);
+                    GameObject spawnedObject = GameObject.Instantiate(prefab, spawnPosition, Quaternion.identity);
 
-                    LoggerInstance.Msg("Creature should now be in the game!");
+                    // --- FINAL SCALE ---
+                    // Re-applying the 10% scale.
+                    spawnedObject.transform.localScale = new Vector3(0.1f, 0.1f, 0.1f);
+                    LoggerInstance.Msg("Scaled down creature to 10%.");
+
+                    // --- SHADER FIX ---
+                    // Applying the standard shader to prevent pink textures.
+                    var renderers = spawnedObject.GetComponentsInChildren<Renderer>();
+                    foreach (var renderer in renderers)
+                    {
+                        foreach (var material in renderer.materials)
+                        {
+                            material.shader = Shader.Find("Standard");
+                        }
+                    }
+
+                    LoggerInstance.Msg("Object spawn process complete!");
                 }
                 else
                 {
-                    LoggerInstance.Error("ERROR: The AssetBundle file 'leprechaunbundle' was not found in the Mods folder!");
+                    LoggerInstance.Error("AssetBundle file 'leprechaunbundle' not found in the Mods folder!");
                 }
             }
         }
