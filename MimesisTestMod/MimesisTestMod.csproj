@@ -10,19 +10,37 @@
 
   <ItemGroup>
     <Reference Include="MelonLoader">
-      <HintPath>/home/skoody/.local/share/Steam/steamapps/common/MIMESIS/MelonLoader/net35/MelonLoader.dll</HintPath>
+      <HintPath>Libs/MelonLoader.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>Libs/UnityEngine.IMGUIModule.dll</HintPath>
     </Reference>
     <Reference Include="Assembly-CSharp">
-      <HintPath>/home/skoody/.local/share/Steam/steamapps/common/MIMESIS/MIMESIS_Data/Managed/Assembly-CSharp.dll</HintPath>
+      <HintPath>Libs/Assembly-CSharp.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.CoreModule">
-      <HintPath>/home/skoody/.local/share/Steam/steamapps/common/MIMESIS/MIMESIS_Data/Managed/UnityEngine.CoreModule.dll</HintPath>
+      <HintPath>Libs/UnityEngine.CoreModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.UI">
-      <HintPath>/home/skoody/.local/share/Steam/steamapps/common/MIMESIS/MIMESIS_Data/Managed/UnityEngine.UI.dll</HintPath>
+      <HintPath>Libs/UnityEngine.UI.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.TextRenderingModule">
-      <HintPath>/home/skoody/.local/share/Steam/steamapps/common/MIMESIS/MIMESIS_Data/Managed/UnityEngine.TextRenderingModule.dll</HintPath>
+      <HintPath>Libs/UnityEngine.TextRenderingModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AssetBundleModule">
+      <HintPath>Libs/UnityEngine.AssetBundleModule.dll</HintPath>
+    </Reference>
+    <Reference Include="netstandard">
+      <HintPath>Libs/netstandard.dll</HintPath>
+    </Reference>
+    <Reference Include="mscorlib">
+      <HintPath>Libs/mscorlib.dll</HintPath>
+    </Reference>
+    <Reference Include="System">
+      <HintPath>Libs/System.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>Libs/System.Core.dll</HintPath>
     </Reference>
   </ItemGroup>
 </Project>
